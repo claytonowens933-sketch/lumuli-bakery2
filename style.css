@@ -178,3 +178,8 @@ footer {
         font-size: 39px;
     }
 }
+@media(max-with:500px) {
+    products {
+        flex-direction: column;
+    }
+}  

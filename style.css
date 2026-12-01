@@ -177,9 +177,21 @@ footer {
     .hero h1 {
         font-size: 39px;
     }
-}
-@media(max-with:500px) {
-    products {
-        flex-direction: column;
+    body, section, div {
+        width:100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
     }
-}  
+    .product {
+        display: block;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+    .product button {
+        width: 100%;
+        padding: 14px;
+        font-size: 16px;
+    }
+}
+    

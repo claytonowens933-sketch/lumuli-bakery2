@@ -1,4 +1,9 @@
-g
+
+/* =================================
+   LUMULI BAKERY - MAIN STYLESHEET
+================================= */
+
+/* GLOBAL SETTINGS */
 * {
     margin: 0;
     padding: 0;
@@ -6,17 +11,33 @@ g
     font-family: 'Segoe UI', sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #fffaf3;
     color: #39291f;
+    overflow-x: hidden;
 }
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =================================
+   HEADER AND NAVIGATION
+================================= */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
+    padding: 20px 7%;
     background: #fffaf3;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
@@ -25,26 +46,49 @@ header {
     color: #9b5b35;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
 nav a {
     text-decoration: none;
     color: #39291f;
-    margin-left: 25px;
     font-size: 15px;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #b87345;
 }
 
+.cart {
+    color: #9b5b35;
+    font-weight: bold;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
 .hero {
     min-height: 520px;
     display: flex;
     align-items: center;
     padding: 60px 8%;
+
     background:
-    linear-gradient(90deg, rgba(35,22,13,.8), rgba(35,22,13,.1)),
-    url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600')
-    center/cover;
+        linear-gradient(
+            90deg,
+            rgba(35,22,13,.8),
+            rgba(35,22,13,.1)
+        ),
+        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600')
+        center/cover no-repeat;
+
     color: white;
 }
 
@@ -53,15 +97,18 @@ nav a:hover {
 }
 
 .hero h1 {
-    font-size: 55px;
+    font-size: clamp(35px, 5vw, 55px);
     line-height: 1.15;
     margin-bottom: 20px;
 }
 
 .hero p {
     font-size: 18px;
+    line-height: 1.7;
     margin-bottom: 30px;
 }
+
+/* BUTTONS */
 
 .btn {
     display: inline-block;
@@ -72,14 +119,19 @@ nav a:hover {
     border-radius: 5px;
     border: none;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .btn:hover {
     background: #8e4f2d;
 }
 
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
 section {
-    padding: 75px 8%;
+    padding: 75px 7%;
 }
 
 .section-title {
@@ -88,53 +140,94 @@ section {
 }
 
 .section-title h2 {
-    font-size: 35px;
+    font-size: clamp(25px, 3vw, 35px);
     margin-bottom: 10px;
 }
 
+.section-title p {
+    color: #80634f;
+}
+
+/* =================================
+   PRODUCTS GRID
+================================= */
 
 .products {
+    display: grid;
 
-    display: block;
+    /* Four products on large screens */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
     width: 100%;
-    margin-bottom: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .product {
     background: white;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 15px #00000012;
     text-align: center;
-    padding-bottom: 10px;
-    
+    padding-bottom: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
+
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px #00000020;
+}
+
+/* PRODUCT IMAGES */
 
 .product img {
     width: 100%;
-    height: 180px;
+    aspect-ratio: 4 / 3;
+    height: auto;
     object-fit: cover;
-    border-radius: 6px;
+    display: block;
 }
 
+/* PRODUCT NAME */
+
 .product h3 {
-    margin: 17px 0 8px;
+    font-size: 19px;
+    margin: 18px 10px 8px;
 }
+
+/* PRODUCT PRICE */
 
 .product p {
     color: #a56840;
     margin-bottom: 15px;
     font-weight: bold;
+    font-size: 17px;
 }
 
+/* ADD TO CART BUTTON */
+
 .product button {
-    padding: 10px 20px;
+    padding: 11px 22px;
     border: none;
     background: #9b5b35;
     color: white;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 5px;
+    transition: 0.3s;
 }
+
+.product button:hover {
+    background: #713e26;
+}
+
+/* =================================
+   ABOUT SECTION
+================================= */
 
 .about {
     background: #f3e7d8;
@@ -142,56 +235,153 @@ section {
 }
 
 .about p {
-    max-width: 700px;
-    margin: auto;
+    max-width: 750px;
+    margin: 0 auto 18px;
     line-height: 1.8;
 }
+
+/* =================================
+   CONTACT SECTION
+================================= */
 
 .contact {
     text-align: center;
 }
 
+.contact p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
 footer {
     background: #39291f;
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 25px 15px;
+    line-height: 1.8;
 }
 
-.cart {
-    color: #9b5b35;
-    font-weight: bold;
+/* =================================
+   TABLETS AND SMALL LAPTOPS
+================================= */
+
+@media (max-width: 1024px) {
+
+    .products {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    section {
+        padding: 60px 5%;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
 }
 
-@media(max-width: 700px) {
+/* =================================
+   MOBILE PHONES
+================================= */
+
+@media (max-width: 700px) {
+
     header {
         flex-direction: column;
-        gap: 18px;
+        text-align: center;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    nav {
+        gap: 14px;
     }
 
     nav a {
-        margin: 0 7px;
-        font-size: 13px;
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 50px 7%;
+        background-position: center;
     }
 
     .hero h1 {
-        font-size: 39px;
+        font-size: 36px;
     }
-    body, section, div {
-        width:100% !important;
-        max-width: 100% !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-    .product {
-        display: block;
-        width: 100%;
-        margin-bottom: 16px;
-    }
-    .product button {
-        width: 100%;
-        padding: 14px;
+
+    .hero p {
         font-size: 16px;
     }
+
+    section {
+        padding: 50px 5%;
+    }
+
+    /* Two balanced product columns */
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .product {
+        border-radius: 9px;
+    }
+
+    .product img {
+        aspect-ratio: 1 / 1;
+    }
+
+    .product h3 {
+        font-size: 16px;
+        margin: 12px 5px 7px;
+    }
+
+    .product p {
+        font-size: 15px;
+    }
+
+    .product button {
+        width: 90%;
+        padding: 11px 5px;
+        font-size: 13px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
 }
-    
+
+/* =================================
+   VERY SMALL PHONES
+================================= */
+
+@media (max-width: 360px) {
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+}
